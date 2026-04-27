@@ -351,26 +351,28 @@ export default function App() {
                 /* ── DESKTOP LAYOUT: side-by-side ── */
                 <>
                   {/* Image */}
-                  <div ref={el => imgRefs.current[i] = el} style={{
+                  <div style={{
                     position: 'absolute',
                     [isRight ? 'right' : 'left']: '-2vw',
                     top: '50%', transform: 'translateY(-50%)',
                     width: '56vw', maxWidth: '860px',
                     zIndex: 2,
                   }}>
-                    <img src={scene.image} alt="" style={{
-                      width: '100%', height: 'auto', display: 'block',
-                      objectFit: 'contain',
-                      maskImage: isRight
-                        ? 'radial-gradient(ellipse 80% 85% at 66% 50%, black 30%, rgba(0,0,0,0.55) 55%, transparent 80%)'
-                        : 'radial-gradient(ellipse 80% 85% at 34% 50%, black 30%, rgba(0,0,0,0.55) 55%, transparent 80%)',
-                      WebkitMaskImage: isRight
-                        ? 'radial-gradient(ellipse 80% 85% at 66% 50%, black 30%, rgba(0,0,0,0.55) 55%, transparent 80%)'
-                        : 'radial-gradient(ellipse 80% 85% at 34% 50%, black 30%, rgba(0,0,0,0.55) 55%, transparent 80%)',
-                      mixBlendMode: 'lighten',
-                      filter: 'contrast(1.04) brightness(0.97)',
-                    }} />
-                    <Smoke side={isRight ? 'right' : 'left'} />
+                    <div ref={el => imgRefs.current[i] = el} style={{ width: '100%', height: '100%' }}>
+                      <img src={scene.image} alt="" style={{
+                        width: '100%', height: 'auto', display: 'block',
+                        objectFit: 'contain',
+                        maskImage: isRight
+                          ? 'radial-gradient(ellipse 80% 85% at 66% 50%, black 30%, rgba(0,0,0,0.55) 55%, transparent 80%)'
+                          : 'radial-gradient(ellipse 80% 85% at 34% 50%, black 30%, rgba(0,0,0,0.55) 55%, transparent 80%)',
+                        WebkitMaskImage: isRight
+                          ? 'radial-gradient(ellipse 80% 85% at 66% 50%, black 30%, rgba(0,0,0,0.55) 55%, transparent 80%)'
+                          : 'radial-gradient(ellipse 80% 85% at 34% 50%, black 30%, rgba(0,0,0,0.55) 55%, transparent 80%)',
+                        mixBlendMode: 'lighten',
+                        filter: 'contrast(1.04) brightness(0.97)',
+                      }} />
+                      <Smoke side={isRight ? 'right' : 'left'} />
+                    </div>
                   </div>
 
                   {/* Text */}
